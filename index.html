@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html><head>
+    <!-- ... existing code ... -->
+  <title>Jovana Simonovic — Photojournalism Portfolio</title>
+  <!-- Load Google Font: Inter for clean, readable typography >= 11pt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ink: '#18181B',
+            muted: '#52525B',
+            surface: '#F4F4F5',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Clean, calm typography >= 11pt (16px body, 14px+ secondary/captions) with no underlining or heavy bold body text */
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #18181B;
+      background-color: #FFFFFF;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    p, span, div, button, a, label, input, textarea {
+      text-decoration: none;
+    }
+    p {
+      font-weight: 400;
+      color: #18181B;
+    }
+    .page-section {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-resume, #printable-resume * {
+        visibility: visible;
+      }
+      #printable-resume {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: none !important;
+      }
+    }
+    .upload-slot-box:hover .change-photo-badge {
+      opacity: 1;
+    }
+
+    /* Public portfolio: visitor-facing editing and upload controls are disabled */
+    .change-photo-badge, input[type="file"], [id^="placeholder-"],
+    #edit-banner, #edit-mode-btn, #mobile-edit-mode-btn { display: none !important; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-3{bottom:0.75rem}.right-3{right:0.75rem}.top-0{top:0px}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-5{margin-bottom:1.25rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.mt-2\.5{margin-top:0.625rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.aspect-\[4\/3\]{aspect-ratio:4/3}.aspect-\[4\/5\]{aspect-ratio:4/5}.h-16{height:4rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-10{gap:2.5rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-0\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.125rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.125rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-7 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-zinc-200{--tw-border-opacity:1;border-color:rgb(228 228 231 / var(--tw-border-opacity, 1))}.border-zinc-300{--tw-border-opacity:1;border-color:rgb(212 212 216 / var(--tw-border-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-zinc-100{--tw-bg-opacity:1;background-color:rgb(244 244 245 / var(--tw-bg-opacity, 1))}.bg-zinc-50{--tw-bg-opacity:1;background-color:rgb(250 250 250 / var(--tw-bg-opacity, 1))}.bg-zinc-900{--tw-bg-opacity:1;background-color:rgb(24 24 27 / var(--tw-bg-opacity, 1))}.object-cover{object-fit:cover}.p-2\.5{padding:0.625rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-medium{font-weight:500}.font-normal{font-weight:400}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.text-zinc-600{--tw-text-opacity:1;color:rgb(82 82 91 / var(--tw-text-opacity, 1))}.text-zinc-700{--tw-text-opacity:1;color:rgb(63 63 70 / var(--tw-text-opacity, 1))}.text-zinc-800{--tw-text-opacity:1;color:rgb(39 39 42 / var(--tw-text-opacity, 1))}.text-zinc-900{--tw-text-opacity:1;color:rgb(24 24 27 / var(--tw-text-opacity, 1))}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-zinc-100:hover{--tw-bg-opacity:1;background-color:rgb(244 244 245 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-200:hover{--tw-bg-opacity:1;background-color:rgb(228 228 231 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-50:hover{--tw-bg-opacity:1;background-color:rgb(250 250 250 / var(--tw-bg-opacity, 1))}.hover\:bg-zinc-800:hover{--tw-bg-opacity:1;background-color:rgb(39 39 42 / var(--tw-bg-opacity, 1))}.hover\:text-zinc-600:hover{--tw-text-opacity:1;color:rgb(82 82 91 / var(--tw-text-opacity, 1))}.hover\:text-zinc-900:hover{--tw-text-opacity:1;color:rgb(24 24 27 / var(--tw-text-opacity, 1))}.focus\:border-zinc-900:focus{--tw-border-opacity:1;border-color:rgb(24 24 27 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:text-right{text-align:right}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}}@media (min-width: 768px){.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:flex{display:flex}.md\:hidden{display:none}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col bg-white text-zinc-900" data-new-gr-c-s-check-loaded="9.75.0" data-gr-ext-installed="">
+
+  <!-- Simple Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-zinc-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex justify-between items-center h-16">
+        <button onclick="navigateTo('home')" class="text-left focus:outline-none">
+          <span class="block text-lg font-medium tracking-tight text-zinc-900">Jovana Simonovic</span>
+          <span class="block text-sm text-zinc-500">Photojournalism</span>
+        </button>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1.5">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-base font-normal transition-colors bg-zinc-100 text-zinc-900">
+            Home
+          </button>
+          <button onclick="navigateTo('about')" data-nav="about" class="nav-btn px-3.5 py-2 rounded-lg text-base font-normal hover:bg-zinc-100 hover:text-zinc-900 transition-colors text-zinc-600">
+            About
+          </button>
+          <button onclick="navigateTo('work')" data-nav="work" class="nav-btn px-3.5 py-2 rounded-lg text-base font-normal hover:bg-zinc-100 hover:text-zinc-900 transition-colors text-zinc-600">
+            Work
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn px-3.5 py-2 rounded-lg text-base font-normal hover:bg-zinc-100 hover:text-zinc-900 transition-colors text-zinc-600">
+            Contact
+          </button>
+        </nav>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-zinc-700 hover:bg-zinc-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 bg-white px-4 py-3 space-y-1">
+      <button onclick="navigateTo('home'); toggleMobileMenu();" data-nav="home" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-normal bg-zinc-100 text-zinc-900">
+        Home
+      </button>
+      <button onclick="navigateTo('about'); toggleMobileMenu();" data-nav="about" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-normal hover:bg-zinc-50 text-zinc-600">
+        About
+      </button>
+      <button onclick="navigateTo('work'); toggleMobileMenu();" data-nav="work" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-normal hover:bg-zinc-50 text-zinc-600">
+        Work
+      </button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu();" data-nav="contact" class="mobile-nav-btn block w-full text-left px-4 py-2.5 rounded-lg text-base font-normal hover:bg-zinc-50 text-zinc-600">
+        Contact
+      </button></div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="editable-canvas" class="flex-grow">
+
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-section active">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-7 space-y-5">
+            <p class="text-sm text-zinc-500">Jovana Simonovic — Photojournalism</p>
+            <h1 class="text-3xl sm:text-4xl font-medium tracking-tight text-zinc-900 leading-snug">
+              Documentary and news photojournalism rooted in presence and honesty.
+            </h1>
+            <p class="text-base text-zinc-800 leading-relaxed">
+              I am Jovana Simonovic, a photojournalist focused on everyday life, community stories, and public moments. My work pairs patient observation with clear, ethical visual storytelling that lets people and places speak directly to the viewer.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="navigateTo('work')" class="px-5 py-3 rounded-xl bg-zinc-900 text-white text-base font-normal hover:bg-zinc-800 transition-colors">
+                View Photojournalism
+              </button>
+              <button onclick="navigateTo('about')" class="px-5 py-3 rounded-xl bg-zinc-100 text-zinc-900 text-base font-normal hover:bg-zinc-200 transition-colors">
+                About &amp; Resume
+              </button>
+              <button onclick="navigateTo('contact')" class="px-5 py-3 rounded-xl border border-zinc-300 text-zinc-900 text-base font-normal hover:bg-zinc-50 transition-colors">
+                Contact
+              </button>
+            </div>
+
+            <div class="pt-5 border-t border-zinc-200 flex flex-wrap items-center gap-5 text-base text-zinc-700">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 transition-colors">
+                LinkedIn
+              </a>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 transition-colors">
+                Instagram
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 transition-colors">
+                Twitter
+              </a>
+            </div>
+          </div>
+
+          <!-- Upload Slot #1: Home Professional Photo -->
+          <div class="md:col-span-5">
+            <div class="bg-zinc-50 p-3.5 rounded-2xl border border-zinc-200">
+              <div class="upload-slot-box relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-white border border-dashed border-zinc-300 flex flex-col items-center justify-center text-center">
+                <img id="preview-home-photo" src="assets/portfolio-photo-1.jpg" alt="Jovana Simonovic in professional attire or work setting" class="w-full h-full object-cover">
+                <div id="placeholder-home-photo" class="p-6 flex flex-col items-center justify-center space-y-3 hidden">
+                  <svg class="w-8 h-8 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                  </svg>
+                  <p class="text-base text-zinc-800">Upload professional portrait</p>
+                  <p class="text-sm text-zinc-500">Professional attire or assignment setting</p>
+                </div>
+              </div>
+              <p class="text-sm text-zinc-500 mt-2.5 px-1">Jovana Simonovic — Photojournalist</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: ABOUT & RESUME -->
+    <section id="page-about" class="page-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b border-zinc-200 pb-5 mb-10 gap-4">
+          <div>
+            <p class="text-sm text-zinc-500">Biography &amp; Resume</p>
+            <h1 class="text-3xl font-medium text-zinc-900 mt-1">About Jovana Simonovic</h1>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchAboutTab('bio')" id="tab-bio-btn" class="px-4 py-2 rounded-lg text-sm font-normal bg-zinc-900 text-white transition-colors">
+              Biography
+            </button>
+            <button onclick="switchAboutTab('resume')" id="tab-resume-btn" class="px-4 py-2 rounded-lg text-sm font-normal bg-zinc-100 text-zinc-800 hover:bg-zinc-200 transition-colors">
+              Resume View
+            </button>
+            <button onclick="downloadResumeFile()" class="px-4 py-2 rounded-lg text-sm font-normal border border-zinc-300 text-zinc-900 hover:bg-zinc-50 transition-colors">
+              Download Resume
+            </button>
+          </div>
+        </div>
+
+        <!-- Biography Tab -->
+        <div id="about-sub-bio" class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+          <!-- Upload Slot #2: Distinct Work-Setting Photo -->
+          <div class="md:col-span-5 space-y-5">
+            <div class="bg-zinc-50 p-3.5 rounded-2xl border border-zinc-200">
+              <div class="upload-slot-box relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white border border-dashed border-zinc-300 flex flex-col items-center justify-center text-center">
+                <img id="preview-about-photo" src="assets/portfolio-photo-2.jpg" alt="Jovana Simonovic working on a photojournalism assignment" class="w-full h-full object-cover">
+                <div id="placeholder-about-photo" class="p-6 flex flex-col items-center justify-center space-y-2.5 hidden">
+                  <svg class="w-8 h-8 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                  <p class="text-base text-zinc-800">Upload second professional photo</p>
+                  <p class="text-sm text-zinc-500">Different from the Home photo</p>
+                </div></div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-3">
+              <p class="text-base text-zinc-900">Get in touch regarding assignments or opportunities.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="navigateTo('contact')" class="px-4 py-2.5 rounded-lg bg-zinc-900 text-white text-sm font-normal hover:bg-zinc-800 transition-colors">
+                  Contact Page
+                </button>
+                <button onclick="navigateTo('work')" class="px-4 py-2.5 rounded-lg border border-zinc-300 bg-white text-zinc-900 text-sm font-normal hover:bg-zinc-100 transition-colors">
+                  See Work
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Biography Copy -->
+          <div class="md:col-span-7 space-y-7">
+            <div class="space-y-3">
+              <h2 class="text-xl font-medium text-zinc-900">Mission &amp; Career Goals</h2>
+              <p class="text-base text-zinc-800 leading-relaxed">
+                My goal as a photojournalist is to document people and communities with accuracy, fairness, and care. I am working toward a career as a staff or documentary photojournalist for a newspaper, magazine, or wire service where visual reporting informs public understanding without sensationalism.
+              </p>
+            </div>
+
+            <div class="space-y-2 pt-5 border-t border-zinc-200">
+              <h2 class="text-xl font-medium text-zinc-900">Education</h2>
+              <p class="text-base text-zinc-900">Bachelor of Arts in Journalism - Expected May 2027</p>
+              <p class="text-base text-zinc-700">Focus in Photojournalism and Visual Reporting</p>
+            </div>
+
+            <div class="space-y-4 pt-5 border-t border-zinc-200">
+              <h2 class="text-xl font-medium text-zinc-900">Internships &amp; Experience</h2><div>
+                <p class="text-base text-zinc-700 mt-1">
+                  Photograph community features, local events, and daily assignments, writing accurate captions and preparing edited frames on deadline.</p></div></div>
+          </div>
+        </div>
+
+        <!-- Resume Tab -->
+        <div id="about-sub-resume" class="hidden max-w-3xl mx-auto space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-zinc-50 border border-zinc-200">
+            <span class="text-sm text-zinc-700">Jovana Simonovic — Photojournalism Resume</span>
+            <div class="flex gap-2">
+              <button onclick="window.print()" class="px-3.5 py-2 rounded-lg border border-zinc-300 bg-white text-sm font-normal text-zinc-900 hover:bg-zinc-100">
+                Print / Save PDF
+              </button>
+              <button onclick="downloadResumeFile()" class="px-3.5 py-2 rounded-lg bg-zinc-900 text-white text-sm font-normal hover:bg-zinc-800">
+                Download File
+              </button>
+            </div>
+          </div>
+
+          <div id="printable-resume" class="p-8 rounded-2xl border border-zinc-200 bg-white space-y-6">
+            <div class="border-b border-zinc-200 pb-4 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-2">
+              <div>
+                <h2 class="text-2xl font-medium text-zinc-900">Jovana Simonovic</h2>
+                <p class="text-base text-zinc-600">Photojournalist</p>
+              </div>
+              <div class="text-sm text-zinc-700 sm:text-right space-y-0.5">
+                <p>jovana.simonovic@example.com</p>
+                <p>linkedin.com/in/jovana-simonovic</p>
+                <p>@jovana.simonovic · @JovanaSimonovic</p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="text-sm uppercase tracking-wider text-zinc-500">Education</h3>
+              <p class="text-base text-zinc-900">B.A. in Journalism (Expected May 2027)</p>
+              <p class="text-base text-zinc-700">Coursework in Photojournalism, Documentary Storytelling, and Journalism Ethics</p>
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-sm uppercase tracking-wider text-zinc-500">Experience</h3>
+              <div>
+                <p class="text-base text-zinc-900">Photojournalism Intern — Metro Chronicle Newsroom (May 2026 – Present)</p>
+                <p class="text-base text-zinc-700 mt-0.5">Shot feature and news assignments, wrote factual captions, and delivered edited images under deadline.</p>
+              </div>
+              <div>
+                <p class="text-base text-zinc-900">Staff Photojournalist — University News Service (Aug 2025 – May 2026)</p>
+                <p class="text-base text-zinc-700 mt-0.5">Documented campus events and portraits for publication across digital and print editions.</p>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="text-sm uppercase tracking-wider text-zinc-500">Involvement &amp; Skills</h3>
+              <p class="text-base text-zinc-800">Society of Professional Journalists (SPJ) Member</p>
+              <p class="text-base text-zinc-700">Documentary &amp; News Photography, Environmental Portraiture, Caption Writing, Adobe Lightroom, Photo Mechanic</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: WORK (Strictly Photojournalism) -->
+    <section id="page-work" class="page-section">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-2xl mb-10 space-y-2">
+          <p class="text-sm text-zinc-500">Photojournalism</p><p class="text-sm text-zinc-500"><span style="color: rgb(24, 24, 27); font-size: 1.875rem;">Photojournalism</span></p>
+          <p class="text-base text-zinc-700">
+            Curated photojournalism stories including current semester work. Click for more at the following link:&nbsp;<a href="https://cronkitenews.azpbs.org/author/jovana-simonovic/">https://cronkitenews.azpbs.org/author/jovana-simonovic/</a>&nbsp;</p>
+        </div>
+
+        <div class="space-y-12">
+          <!-- Photojournalism Story 1 (Current Semester) -->
+          <article class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
+            <div class="upload-slot-box relative aspect-[16/10] w-full bg-zinc-50 border-b border-zinc-200 flex flex-col items-center justify-center text-center overflow-hidden">
+              <img id="preview-photo-1" src="assets/portfolio-photo-3.jpg" alt="Neighborhood Makers photojournalism story" class="w-full h-full object-cover">
+              <div id="placeholder-photo-1" class="p-6 flex flex-col items-center justify-center space-y-2.5 hidden">
+                <svg class="w-8 h-8 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <p class="text-base text-zinc-800">Upload photo for Story 1 (Current Semester)</p>
+              </div></div>
+          </article>
+
+          <!-- Photojournalism Story 2 -->
+          <article class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
+            <div class="upload-slot-box relative aspect-[16/10] w-full bg-zinc-50 border-b border-zinc-200 flex flex-col items-center justify-center text-center overflow-hidden">
+              <img id="preview-photo-2" src="assets/portfolio-photo-4.jpg" alt="Community gathering photojournalism story" class="w-full h-full object-cover">
+              <div id="placeholder-photo-2" class="p-6 flex flex-col items-center justify-center space-y-2.5 hidden">
+                <svg class="w-8 h-8 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <p class="text-base text-zinc-800">Upload photo for Story 2</p>
+              </div></div>
+          </article>
+        </div>
+
+        <div class="mt-12 pt-8 border-t border-zinc-200 flex flex-wrap justify-between items-center gap-4">
+          <button onclick="navigateTo('about')" class="px-5 py-2.5 rounded-xl bg-zinc-100 text-zinc-900 text-base font-normal hover:bg-zinc-200 transition-colors">
+            Read About &amp; Resume
+&nbsp;         </button>
+          <button onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-base font-normal hover:bg-zinc-800 transition-colors"><br></button><button onclick="navigateTo('contact')" class="px-5 py-2.5 rounded-xl bg-zinc-900 text-white text-base font-normal hover:bg-zinc-800 transition-colors">&nbsp;Jovana Simonovic
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CONTACT (Email, Contact Form, Social Handles — No Phone or Home Address) -->
+    <section id="page-contact" class="page-section">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+        <div class="max-w-xl mb-10 space-y-2">
+          <p class="text-sm text-zinc-500">Contact</p>
+          <h1 class="text-3xl font-medium text-zinc-900">Get in Touch</h1>
+          <p class="text-base text-zinc-700">
+            Reach out by email or use the form below for photojournalism assignments, internships, or questions.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div class="md:col-span-5 space-y-6">
+            <div class="p-5 rounded-2xl bg-zinc-50 border border-zinc-200 space-y-2">
+              <p class="text-sm text-zinc-500">Email</p>
+              <div class="flex items-center justify-between gap-2">
+                <span id="contact-email-text" class="text-base text-zinc-900 truncate">jsimonovic1@asu.edu</span>
+                <button onclick="copyEmailAddress()" id="copy-email-btn" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-white text-sm font-normal hover:bg-zinc-800 shrink-0">
+                  Copy
+                </button>
+              </div>
+              <p id="copy-feedback" class="hidden text-sm text-zinc-700">Email copied.</p>
+            </div>
+
+            <div class="p-5 rounded-2xl border border-zinc-200 space-y-3">
+              <p class="text-sm text-zinc-500">Social Media</p>
+              <div class="space-y-2 text-base text-zinc-800">
+                <p><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900">LinkedIn: linkedin.com/in/jovana-simonovic</a></p><p></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7">
+            <div class="p-6 sm:p-8 rounded-2xl border border-zinc-200 bg-white">
+              <h2 class="text-xl font-medium text-zinc-900 mb-5">Contact Me</h2>
+
+              <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div>
+                  <label for="sender-name" class="block text-base text-zinc-800 mb-1">Name</label>
+                  <input type="text" id="sender-name" name="name" required="" placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-base text-zinc-900 focus:outline-none focus:border-zinc-900">
+                </div>
+
+                <div>
+                  <label for="sender-email" class="block text-base text-zinc-800 mb-1">Email</label>
+                  <input type="email" id="sender-email" name="email" required="" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-base text-zinc-900 focus:outline-none focus:border-zinc-900">
+                </div>
+
+                <div>
+                  <label for="sender-message" class="block text-base text-zinc-800 mb-1">Message</label>
+                  <textarea id="sender-message" name="message" rows="4" required="" placeholder="Write your message" class="w-full px-4 py-2.5 rounded-xl border border-zinc-300 text-base text-zinc-900 focus:outline-none focus:border-zinc-900"></textarea>
+                </div>
+
+                <button type="submit" class="px-6 py-3 rounded-xl bg-zinc-900 text-white text-base font-normal hover:bg-zinc-800 transition-colors">
+                  Send Message
+                </button>
+              </form>
+
+              <div id="contact-confirmation" class="hidden p-5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
+                <p class="text-base text-zinc-900">Message received.</p>
+                <p id="confirmation-details" class="text-base text-zinc-700"></p>
+                <button onclick="resetContactForm()" class="text-sm text-zinc-900 hover:text-zinc-600 pt-1">
+                  Send another message
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 pt-6 border-t border-zinc-200 flex flex-wrap gap-5 text-base text-zinc-700">
+          <button onclick="navigateTo('home')" class="hover:text-zinc-900">Home</button>
+          <button onclick="navigateTo('about')" class="hover:text-zinc-900">About</button>
+          <button onclick="navigateTo('work')" class="hover:text-zinc-900">Work</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="border-t border-zinc-200 bg-white mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-sm text-zinc-600">
+      <span>Jovana Simonovic — Photojournalism</span>
+      <div class="flex flex-wrap gap-5">
+        <button onclick="navigateTo('home')" class="hover:text-zinc-900">Home</button>
+        <button onclick="navigateTo('about')" class="hover:text-zinc-900">About</button>
+        <button onclick="navigateTo('work')" class="hover:text-zinc-900">Work</button>
+        <button onclick="navigateTo('contact')" class="hover:text-zinc-900">Contact</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.classList.add('bg-zinc-100', 'text-zinc-900');
+          btn.classList.remove('text-zinc-600', 'text-zinc-700');
+        } else {
+          btn.classList.remove('bg-zinc-100', 'text-zinc-900');
+          btn.classList.add('text-zinc-600');
+        }
+      });
+
+      if (pageId === 'about') switchAboutTab('bio');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    function switchAboutTab(tabName) {
+      const bioPanel = document.getElementById('about-sub-bio');
+      const resumePanel = document.getElementById('about-sub-resume');
+      const bioBtn = document.getElementById('tab-bio-btn');
+      const resumeBtn = document.getElementById('tab-resume-btn');
+
+      if (tabName === 'resume') {
+        bioPanel.classList.add('hidden');
+        resumePanel.classList.remove('hidden');
+        resumeBtn.classList.add('bg-zinc-900', 'text-white');
+        resumeBtn.classList.remove('bg-zinc-100', 'text-zinc-800');
+        bioBtn.classList.remove('bg-zinc-900', 'text-white');
+        bioBtn.classList.add('bg-zinc-100', 'text-zinc-800');
+      } else {
+        resumePanel.classList.add('hidden');
+        bioPanel.classList.remove('hidden');
+        bioBtn.classList.add('bg-zinc-900', 'text-white');
+        bioBtn.classList.remove('bg-zinc-100', 'text-zinc-800');
+        resumeBtn.classList.remove('bg-zinc-900', 'text-white');
+        resumeBtn.classList.add('bg-zinc-100', 'text-zinc-800');
+      }
+    }
+
+    function downloadResumeFile() {
+      const resumeContent = [
+        "JOVANA SIMONOVIC",
+        "Photojournalist",
+        "Email: jovana.simonovic@example.com | LinkedIn: linkedin.com/in/jovana-simonovic",
+        "Instagram: @jovana.simonovic | Twitter: @JovanaSimonovic",
+        "",
+        "EDUCATION",
+        "B.A. in Journalism (Expected May 2027)",
+        "Focus in Photojournalism and Visual Reporting",
+        "",
+        "EXPERIENCE",
+        "Photojournalism Intern — Metro Chronicle Newsroom (May 2026 – Present)",
+        "- Photographed feature and news assignments, wrote factual captions, and delivered edited images on deadline.",
+        "",
+        "Staff Photojournalist — University News Service (Aug 2025 – May 2026)",
+        "- Covered campus life, events, and portraits for print and digital publication.",
+        "",
+        "INVOLVEMENT & SKILLS",
+        "- Society of Professional Journalists (SPJ) Member",
+        "- Documentary & News Photography, Environmental Portraiture, Caption Writing, Lightroom, Photo Mechanic"
+      ].join("\n");
+
+      const blob = new Blob([resumeContent], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "Jovana_Simonovic_Photojournalism_Resume.txt";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyEmailAddress() {
+      const emailText = document.getElementById('contact-email-text').innerText.trim();
+      const tempInput = document.createElement('input');
+      tempInput.value = emailText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const feedback = document.getElementById('copy-feedback');
+        const btn = document.getElementById('copy-email-btn');
+        feedback.classList.remove('hidden');
+        btn.innerText = 'Copied';
+        setTimeout(() => {
+          feedback.classList.add('hidden');
+          btn.innerText = 'Copy';
+        }, 2500);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      document.getElementById('confirmation-details').innerText =
+        `Thank you, ${name}. Your message has been noted and I will reply by email.`;
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-confirmation').classList.remove('hidden');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('contact-confirmation').classList.add('hidden');
+      document.getElementById('contact-form').classList.remove('hidden');
+    }
+</script>
+
+
+
+    </body></html>
